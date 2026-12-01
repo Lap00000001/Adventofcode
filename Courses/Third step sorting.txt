@@ -1,0 +1,143 @@
+trié des trucs :
+
+dico.items()
+---------------------------
+La méthode dico.items() retourne un objet de vue (dict_items) contenant l'ensemble des paires clé-valeur du dictionnaire
+ sous forme de tuples.
+Cet objet est itérable et se met à jour dynamiquement si le dictionnaire est modifié. Il est principalement utilisé
+pour parcourir simultanément les clés et les valeurs dans une boucle, par exemple :
+
+for cle, valeur in dico.items():
+    print(cle, valeur)
+
+Les méthodes associées keys() et values() permettent respectivement d'accéder uniquement aux clés ou uniquement aux valeurs.
+
+
+
+sorted() & le paramètre key de sorted()
+---------------------------
+La fonction sorted() est une fonction intégrée de Python qui trie n'importe quel itérable (liste, tuple, chaîne,
+dictionnaire, etc.) et retourne une nouvelle liste triée, sans modifier l'objet d'origine.
+
+Syntaxe et Paramètres
+sorted(iterable, key=None, reverse=False)
+
+iterable : L'objet à trier (obligatoire).
+key : Une fonction optionnelle qui spécifie le critère de tri (ex.  len pour la longueur, ou une fonction lambda).
+reverse : Booléen optionnel (True pour l'ordre décroissant, False par défaut pour l'ordre croissant).
+Différence avec .sort()
+Contrairement à la méthode de liste .sort(), qui modifie la liste en place et retourne None, sorted() est plus flexible
+car elle accepte tout itérable et préserve l'original.
+
+Exemples d'utilisation
+# Tri basique (ordre croissant)
+nombres = [3, 1, 4, 1, 5]
+print(sorted(nombres))  # Sortie : [1, 1, 3, 4, 5]
+
+# Tri décroissant
+print(sorted(nombres, reverse=True))  # Sortie : [5, 4, 3, 1, 1]
+
+# Tri personnalisé avec le paramètre key (par longueur de mot)
+mots = ["banane", "pomme", "cerise"]
+print(sorted(mots, key=len))  # Sortie : ['pomme', 'banane', 'cerise']
+
+# Tri de dictionnaires par clé spécifique
+etudiants = [
+    {'nom': 'Alice', 'age': 22},
+    {'nom': 'Bob', 'age': 20}
+]
+print(sorted(etudiants, key=lambda x: x['age']))
+# Sortie : [{'nom': 'Bob', 'age': 20}, {'nom': 'Alice', 'age': 22}]
+
+Les tris en Python sont stables, ce qui signifie que les éléments ayant la même clé conservent leur ordre relatif d'origine.
+Le paramètre key de la fonction sorted() accepte une fonction (ou un autre appelable) qui est appliquée à chaque élément
+de l'itérable avant la comparaison, permettant ainsi de définir une règle de tri personnalisée.
+
+Fonctionnement : La fonction clé est appelée une seule fois par élément pour extraire une valeur de comparaison ; Python
+trie ensuite les éléments originaux selon ces valeurs retournées, sans les modifier.
+Utilisation courante : On utilise souvent des fonctions intégrées comme len pour trier par longueur de chaîne, ou des
+expressions lambda pour accéder aux attributs d'objets ou aux valeurs de dictionnaires (ex: key=lambda x: x['age']).
+Performance et stabilité : Cette approche est efficace car elle évite les appels répétés pendant la comparaison, et le
+tri reste stable (l'ordre d'origine est préservé pour les éléments ayant la même clé).
+
+
+
+reverse=True
+---------------------------
+Dans Python, le paramètre reverse=True est utilisé pour trier des listes ou des itérables en ordre décroissant (du plus
+grand au plus petit, ou de Z à A pour les chaînes). Il est disponible comme argument optionnel dans les fonctions et méthodes de tri :
+
+sorted(iterable, reverse=True) : Trie les éléments et retourne une nouvelle liste sans modifier l'originale.
+list.sort(reverse=True) : Trie les éléments de la liste en place (modifie la liste existante et retourne None).
+Ce paramètre s'utilise souvent conjointement avec key pour définir des critères de tri complexes, comme trier une liste
+de tuples par leur deuxième élément en ordre décroissant : sorted(data, key=lambda x: x[1], reverse=True).
+
+Notez que reverse=True ne doit pas être confondu avec la méthode list.reverse(), qui inverse simplement l'ordre des
+éléments sans les trier (['a', 'c', 'b'] devient ['b', 'c', 'a'] avec .reverse(), mais ['c', 'b', 'a'] avec .sort(reverse=True)).
+
+
+lambda
+---------------------------
+En Python, une fonction lambda est une fonction anonyme et concise définie avec le mot-clé lambda au lieu de def.
+Elle prend n'importe quel nombre d'arguments, mais ne peut contenir qu'une seule expression qui est automatiquement évaluée et retournée.
+
+
+Syntaxe et Utilisation — La structure est lambda arguments: expression. Elles sont principalement utilisées pour :
+
+Des opérations simples et jetables (one-time use).
+Le passage de fonctions en tant qu'arguments à des fonctions d'ordre supérieur comme map(), filter() ou sorted().
+La manipulation de données avec des bibliothèques comme pandas (via .apply() ou .map()).
+# Exemple d'addition
+add = lambda x, y: x + y
+print(add(5, 3))  # Sortie: 8
+
+# Utilisation avec map()
+nombres = [1, 2, 3]
+carrés = list(map(lambda x: x**2, nombres))
+print(carrés)  # Sortie: [1, 4, 9]
+
+Contrairement aux fonctions régulières, les lambdas ne peuvent pas contenir d'instructions multiples (comme des boucles
+ou des if/else complexes sur plusieurs lignes) et ne supportent pas les docstrings.
+
+
+map()
+---------------------------
+La fonction map() en Python est une fonction intégrée qui applique une fonction spécifiée à chaque élément d'un ou
+plusieurs itérables (comme des listes ou des tuples). Elle retourne un objet map, qui est un itérateur paresseux générant
+les résultats transformés à la demande.
+
+Syntaxe et Paramètres
+map(function, iterable, *iterables, strict=False)
+
+function : La fonction à appliquer à chaque élément.
+iterable : Le premier itérable à traiter.
+*iterables : D'autres itérables optionnels (la fonction doit accepter autant d'arguments qu'il y a d'itérables).
+strict (Python 3.14+) : Si True, lève une erreur si les itérables ont des longueurs différentes.
+Exemples d'Utilisation
+1. Avec une fonction définie
+
+def carre(n):
+    return n ** 2
+
+nombres = [1, 2, 3]
+resultat = list(map(carre, nombres))
+# Output: [1, 4, 9]
+
+2. Avec une fonction Lambda
+
+nombres = [1, 2, 3]
+resultat = list(map(lambda x: x ** 2, nombres))
+# Output: [1, 4, 9]
+
+3. Avec plusieurs itérables
+
+liste1 = [1, 2, 3]
+liste2 = [10, 20, 30]
+resultat = list(map(lambda x, y: x + y, liste1, liste2))
+# Output: [11, 22, 33]
+
+Points Clés
+Évaluation paresseuse : En Python 3, map() ne calcule pas tout immédiatement. Pour obtenir une liste, il faut utiliser list().
+Performance : Elle est souvent plus concise et efficace en mémoire que les boucles for classiques pour les transformations simples.
+Alternative : Les compréhensions de listes ([x**2 for x in nombres]) sont souvent préférées pour leur lisibilité, mais
+map() reste idéal pour le style de programmation fonctionnelle.
