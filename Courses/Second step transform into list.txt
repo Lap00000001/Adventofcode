@@ -40,3 +40,10 @@ Les séparateurs de ligne reconnus incluent : \n (Line Feed), \r (Carriage Retur
 
 
 Le probléme ici est que nous obtenons des str, il va falloir individuellement appliquer des int() avec une boucle for
+
+affiché les éléments de ma liste :
+for i in range(len(list)):
+    print(i, list[i])
+et
+for index, valeur in enumerate(list):
+    print(index, valeur)
