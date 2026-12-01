@@ -1,0 +1,42 @@
+L'optention de la liste donneras une str avec des \n partout, on veut la split dans une list bien formaté :
+
+int() permet de prendre la valeur sous forme de nombre plutot que sous forme de caractéres
+
+.splitlines()
+La méthode splitlines() de Python divise une chaîne de caractères en une liste de lignes en détectant les sauts de ligne.
+Elle est supérieure à split('\n') car elle gère automatiquement les différents types de fins de ligne (\n, \r, \r\n) et ignore les sauts de ligne finaux superflus.
+
+Syntaxe et Paramètres
+string.splitlines(keepends=False)
+
+keepends (Optionnel, booléen ou entier) :
+False (par défaut) : Les caractères de saut de ligne sont exclus du résultat.
+True (ou 0) : Les caractères de saut de ligne sont inclus à la fin de chaque élément de la liste.
+Comportement Clé
+Retourne une liste : Si la chaîne ne contient aucun saut de ligne, la liste contient un seul élément (la chaîne entière).
+Chaîne vide : Pour une chaîne vide "", la méthode retourne une liste vide [] (contrairement à split('\n') qui retourne ['']).
+Lignes vides : Les sauts de ligne consécutifs créent des éléments de chaîne vide '' dans la liste.
+
+Exemples d'Utilisation
+
+1. Division basique (sauts de ligne exclus)
+
+text = "Line 1\nLine 2\rLine 3"
+print(text.splitlines())
+# Output: ['Line 1', 'Line 2', 'Line 3']
+
+2. Conservation des sauts de ligne
+
+print(text.splitlines(True))
+# Output: ['Line 1\n', 'Line 2\r', 'Line 3']
+
+3. Gestion des fins de fichier
+
+# Le dernier \n n'entraîne pas d'élément vide supplémentaire
+print("Texte\n".splitlines())
+# Output: ['Texte']
+
+Les séparateurs de ligne reconnus incluent : \n (Line Feed), \r (Carriage Return), \r\n, ainsi que des caractères Unicode comme \v, \f, et \u2028.
+
+
+Le probléme ici est que nous obtenons des str, il va falloir individuellement appliquer des int() avec une boucle for

@@ -1,0 +1,45 @@
+Pour ouvrir un fichier situé à côté de votre script en utilisant un chemin absolu, il faut dériver le répertoire du script depuis la variable magique __file__, puis le combiner avec le nom du fichier cible. ⁠
+
+Voici la méthode recommandée utilisant le module os.path :
+
+
+------------------
+import os
+
+# 1. Obtenir le répertoire contenant le script actuel
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+# 2. Construire le chemin absolu vers le fichier situé à côté
+fichier_cible = os.path.join(script_dir, 'nom_du_fichier.txt')
+
+# 3. Ouvrir le fichier
+with open(fichier_cible, 'r') as f:
+    contenu = f.read()
+------------------
+
+
+Alternativement, avec le module moderne pathlib (Python 3.4+), la syntaxe est plus concise :
+
+------------------
+from pathlib import Path
+
+# Obtenir le chemin absolu du fichier situé dans le même répertoire que le script
+fichier_cible = Path(__file__).parent / 'nom_du_fichier.txt'
+
+with open(fichier_cible, 'r') as f:
+    contenu = f.read()
+------------------
+
+
+Cette approche garantit que le chemin est indépendant du répertoire de travail courant (cwd), car elle se base sur la localisation physique du script Python lui-même.
+
+Explication :
+Élément         	Fonction
+Path	            Manipulation des chemins de fichiers
+__file__	        Chemin du fichier Python actuel
+.parent	            Dossier contenant ton script
+/	                Assemble deux éléments de chemin
+open()	            Ouvre le fichier
+'r'	                Mode lecture (read)
+with	            Gère proprement l'ouverture et la fermeture
+.read()         	Récupère tout le contenu sous forme de chaîne
