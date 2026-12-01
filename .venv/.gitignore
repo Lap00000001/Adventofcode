@@ -1,0 +1,15 @@
+# created by virtualenv automatically
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnements virtuels
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Fichiers temporaires
+.DS_Store
