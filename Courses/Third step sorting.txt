@@ -141,3 +141,15 @@ Points Clés
 Performance : Elle est souvent plus concise et efficace en mémoire que les boucles for classiques pour les transformations simples.
 Alternative : Les compréhensions de listes ([x**2 for x in nombres]) sont souvent préférées pour leur lisibilité, mais
 map() reste idéal pour le style de programmation fonctionnelle.
+
+
+
+
+heapq.nlargest()
+---------------------------
+Elle permet de récupérer directement les N plus grands éléments sans nécessairement trier l'ensemble.
+
+Comparaison :
+Méthode	                   Complexité indicative
+sorted()	                \(O(n \log n)\)
+heapq.nlargest(3, ...)	    \(O(n \log 3)\)
