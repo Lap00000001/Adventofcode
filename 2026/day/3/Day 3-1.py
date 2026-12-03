@@ -5,6 +5,10 @@ with open(fichier, 'r') as MonFichier:
     contenu = MonFichier.read()
 
 #Transformer en liste de liste appelé grille
+lignes = contenu.splitlines()
+grille = []
+for i in range(len(lignes)):
+    grille.append(list(lignes[i]))
     #utiliser la liste avec grille[ligne][colonne]
 
 # Définir une fonction carré (avec 2 parametre) qui renvoie True quand c'est bien un carré
