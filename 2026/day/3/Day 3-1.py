@@ -39,10 +39,17 @@ def est_carre(grille1, ligne1, colonne1, taille1):
     B, C, D = trois_points(ligne1, colonne1, taille1)
     if grille1[B[0]][B[1]] == '#' and grille1[C[0]][C[1]] == '#' and grille1[D[0]][D[1]] == '#':
         return True
-# Faire une fonction de balleyage et de comptage qui vérifie chaque carré et compte quand la fonction carré renvoie un true
+# Faire une fonction de balayage et de comptage qui vérifie chaque carré et compte quand la fonction carré renvoie un true
     #continue	Passe à l'itération suivante
     #break	    Arrête la boucle
     #return 	Quitte la fonction
     #Donc utiliser continue pour passer tous les '.' et trouver un '#'
     # et return pour bien selectionner les dis '#' ?
     # et break pour eviter d'avoir n > a la place sur la grille ?
+def balayage(grille1,ligne1,colonne1):
+    for y in range(len(grille1)):
+        for i in range(len(grille1[1])):
+            taille1 = i
+
+#Bon ça marche pas et j'ai pas encore trouver comment je vais prendre la derniere partie je verrais ce w e !
+
