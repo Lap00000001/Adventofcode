@@ -1,5 +1,8 @@
 #Importer
 from pathlib import Path
+fichier = Path(__file__).parent /'input.txt'
+with open(fichier, 'r') as MonFichier:
+    contenu = MonFichier.read()
 
 #Transformer en liste de liste appelé grille
     #utiliser la liste avec grille[ligne][colonne]
