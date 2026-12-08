@@ -35,11 +35,10 @@ def est_carre(grille1, ligne1, colonne1, taille1):
     C = [ligne1+taille1, colonne1]
     D = [ligne1+taille1, colonne1+taille1]
     N = [A,B,C,D]
-    for i in N
+    for i in N:
         if grille1[i[0]][i[1]] != '#':
             return False
-#   ne pas oublier d'enlever les carrés de tailles 0 où toutes les coordonnées sont égales
-    if taille1 > 0:
+    if taille1 < 0:
         return False
     if taille1 > (len(grille1[1])) - colonne1:
         return False
@@ -65,9 +64,12 @@ def balayage(grille1):
         for i in range(len(grille1[y])):
             colonne1 = i
             ligne1 = y
+            distance_colonnes = len(grille1[0]) - colonne1 -1
+            distance_lignes = len(grille1) - ligne1 -1
+            maxtaille = min(distance_colonnes, distance_lignes)
             if grille1[y][i] == '.':
                 continue
-            for j in range(len(grille1[y])):
+            for j in range(1,maxtaille+1):
                 taille1 = j
                 est_carre(grille1,ligne1,colonne1,taille1)
                 if est_carre(grille1,ligne1,colonne1,taille1):
@@ -76,11 +78,3 @@ def balayage(grille1):
                     print(taille1,"taille")
                     print(est_carre(grille1,ligne1,colonne1,taille1))
 balayage(grille)
-
-if colonne1 == ligne1:
-    continue
-elif colonne1 > ligne1:
-    maxtaille = (len(grille1) - colonne1)
-else:
-    maxtaille = (len(grille1) - ligne1)
-taille1 = maxtaille
