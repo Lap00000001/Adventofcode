@@ -62,3 +62,59 @@ print(balayage(grille))
 # pas de sortie du cone Est - Sud ni de la grille) puis pour chaque B trouvé tester LA valeur unique de C (car il n'y
 # auras pas deux) mais juste avant en bornant aussi (limite 2 C qui ne sort pas de la grille a gauche) et pour chaque C valide
 # tester LE D et si le D est aussi valide faire += 1 sur un compteur puis renvoyer le compteur tout a la fin)
+
+# en coordonnées , en mode vecteur
+# Delta ligne = ligne_B-ligne_A
+# Delta colonne = colonne_B-colonne_A
+
+# trigonométrie - complexe ? =)
+# sur un cercle de rayon 1
+# x² + y² = 1
+# P(90°) = (cos90°,sin90°) = (0,1)          ^
+# P(0°) = (cos0°,sin0°) = (1,0)             ->
+# P(270°) = (cos270°,sin270°) = (0,-1)      v
+# P(180°) = (cos180°,sin180°) = (-1,0)     <-
+
+#tourner un vecteur de 90° :
+# (Delta x,Delta y)
+# ses deux composantes et changer le signe de l'une d'elles.
+# (-Delta y,Delta x) ou (Delta y,-Delta x)
+
+#avec les complexe :
+# z = x + iy
+# x partie réelle, axe horizontal.
+# y partie imaginaire, axe vertical.
+# i nombre imaginaire tel que i²=-1.
+# la partie imaginaire est bien sur l'axe des ordonnées, et la partie réelle sur les abscisse
+
+# z = r(cos(theta) + i*sin(theta))
+# r le module, la longueur du vecteur.
+# theta son angle par rapport a l'horizontal.
+
+# x² + y² = 1
+# P(45°) = (cos45°,sin45°) = ( racine(2)/2,racine(2)/2 )        /°
+# P(330°) = (cos330°,sin330°) = ( racine(3)/2, -1/2 )           \,
+# P(225°) = (cos225°,sin225°) = ( -racine(2)/2,-racine(2)/2 )  ,/
+
+# donc multiplier par i ou par -i c'est faire cette rotation à 90° dans le sens anti horraire ou horraire <3
+
+# pour les autres angles que 90° check la formule d'Euler :
+# e^(i*theta) = cos(theta) + i*sin(theta)
+# z' = z x e^(i*theta)
+
+# multiplier notre vecteur par ce complexe fait tourner notre vecteur de theta sans changer sa longueur
+
+# pour résumé :
+# Multiplication	    Rotation
+# z x i	                    +90°
+# z x -1	                180°
+# z x -i        	        -90°
+# z x e^(i\theta)	        θ (theta)
+
+# notre probléme : on a deux point qui forme un vecteur, A et B qui forment AB
+# v = (xB-xA)+i(yB-yA)
+# déplacement perpendiculaire (rotation) :
+# vc = i x v
+# vc = -i x v
+
+
