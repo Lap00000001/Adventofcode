@@ -116,5 +116,3 @@ print(balayage(grille))
 # déplacement perpendiculaire (rotation) :
 # vc = i x v
 # vc = -i x v
-
-
