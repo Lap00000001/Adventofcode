@@ -37,22 +37,36 @@ liste = contenu.splitlines()
 
 def nombre_de_lettres(terme):
     n=0
-    seq=('?')
-    for i in terme:
-        if i in seq:
+    seq=[]
+    seq.append('?')
+    for i in range(len(terme)):
+        if terme[i] in seq:
             continue
         else:
             n += 1
             seq.append(terme[i])
     return n
 
-def paterne(terme,n):
-    for i in terme:
-        seq = ('?')
-        if i in seq:
+def paterne(terme,n1):
+    terme1 = terme
+    liste1=list(terme1)
+    paterne1 = {}
+    for i in liste1:
+        if i =='?':
             continue
         else:
-            seq.append(terme[i])
+            paterne1[i]=liste1[len(i)]
+    return paterne1
 
+def main(liste2):
+    for i in liste2:
+        n = nombre_de_lettres(i)
+        print(paterne(i,n))
+        print (n)
+main(liste)
 
-    n = nombre_de_lettres()
+#bon aprés test il va falloir retoucher un poil paterne1 de la fonction paterne, elle renvoie bien un dictionnaire, on
+# voulait un dictionnaire avec les differentes lettres en clé mais on ne peux pas avoir 2 fois la même clé ...
+# comment faire pour construire un dictionnaire qui rassemble le motif minimale dans ses termes, ... et peut etre un
+# autre dictionnaire avec le reste des termes, et leurs position dans le mot en valeur, et ensuite s'assuré que le modulo des lettre du paterne
+# est valide avec les lettre du deuxieme dictionnaire ?
