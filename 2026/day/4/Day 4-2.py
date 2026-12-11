@@ -41,7 +41,10 @@ def paterne(terme,n1):
         #         continue
         #     else:
     else:
-        return n1
+# vérifier qu'il n'y a pas de '?' en dernier termes, sur les positions de "n1-6" jusqu'a -1
+# return n1 si tous les termes finaux sont des ? (i=0 (signifie aucun des derniers caractere n'est pas un '?')
+# return n1+i si "n1-7+i" n'est pas un '?' mais que de "n1-6+i" jusqu'à -1 oui, avec i compris entre 1 et (5-n1)
+        return n1+i
     return n
 
 def main(liste2):
