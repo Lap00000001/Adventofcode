@@ -51,11 +51,12 @@ def paterne(terme,n1):
     terme1 = terme
     liste1=list(terme1)
     paterne1 = {}
-    for i in liste1:
-        if i =='?':
+    for position, lettre in enumerate(terme):
+        if lettre == '?':
             continue
-        else:
-            paterne1[i]=liste1[len(i)]
+        if lettre not in paterne1:
+            paterne1[lettre] = []
+        paterne1[lettre].append(position)
     return paterne1
 
 def main(liste2):
@@ -65,8 +66,4 @@ def main(liste2):
         print (n)
 main(liste)
 
-#bon aprés test il va falloir retoucher un poil paterne1 de la fonction paterne, elle renvoie bien un dictionnaire, on
-# voulait un dictionnaire avec les differentes lettres en clé mais on ne peux pas avoir 2 fois la même clé ...
-# comment faire pour construire un dictionnaire qui rassemble le motif minimale dans ses termes, ... et peut etre un
-# autre dictionnaire avec le reste des termes, et leurs position dans le mot en valeur, et ensuite s'assuré que le modulo des lettre du paterne
-# est valide avec les lettre du deuxieme dictionnaire ?
+# check fonction énumerate pour faire le dico avec chaque lettre et toutes les positions de chaque lettre dans un code barre.
