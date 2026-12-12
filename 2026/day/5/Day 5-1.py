@@ -73,10 +73,62 @@ ecran = 0
 # {"name": "*5", "operation": fonction}.
 ####################################
 ### Fabriques (une par famille de bouton) ou Closure
+# on à 4 bouton possible, un juste un nombre, un un symbole * et un nombre, un un symbole / et un nombre et un dernier deux nombre et un symbole ->
+def creer_bouton(symbole, k):
+
+    if symbole == 'oct':
+        def transf_octale(k):
+            return int(format(k, "o"))
+
+    if symbole == 'bksp':
+        def transf_backspace(k):
+            return (k // 10)
+
+    if symbole == '':
+        def tranf_append(x):
+            return (str(x)+str(k))
+
+    if symbole == '+':
+        def transf_add(x):
+            return x+k
+
+    if symbole == '*':
+        def transf_mult(x):
+            return x*k
+
+    if symbole == '->':
+        def transf(x):
+            for i in x:
+                if i == k[0]:
+                    x[len(i)] = k[1]
 
 ### Boutons sans paramétre
+# oct et bksp :
+# def transf_octale(x):
+#     return int(format(x,"o"))
+#
+# def transf_backspace(x):
+#     return (x//10)
 
 ### Distributeurs (faire_bouton(token) qui identifie le type du morceaux, appelle la bonne fabrique, et renvoie le dictionnaire {"name": ..., "operation": ...} de ta note
+def faire_bouton(token1):
+    for token in token1:
+        if token.startwith("*"):
+            symbole = '*'
+            k = token #enlever le *
+        elif token.startwith("/"):
+            symbole = '/'
+            k = token #enlever le /
+        elif "->" in token:
+            symbole = '->'
+            (k[0],k[1]) = split("->")
+        elif "oct" in token:
+            symbole = 'oct'
+        elif "bksp" in token:
+            symbole ='bksp'
+        else:
+            symbole = ''
+            k = token
 
 
 ## Exploration des séquances (1 pressions, 2 pressions, 3 pressions, dans chaque ordre)
