@@ -1,4 +1,5 @@
 ## Export
+from codecs import ignore_errors
 from pathlib import Path
 file1 = Path(__file__).parent /'input.txt'
 with open(file1, 'r') as file2:
@@ -74,33 +75,46 @@ ecran = 0
 ####################################
 ### Fabriques (une par famille de bouton) ou Closure
 # on à 4 bouton possible, un juste un nombre, un un symbole * et un nombre, un un symbole / et un nombre et un dernier deux nombre et un symbole ->
-def creer_bouton(symbole, k):
+def closure(symbole, k):
 
     if symbole == 'oct':
-        def transf_octale(k):
-            return int(format(k, "o"))
+        def transf_octale(x):
+            return int(format(x, "o"))
+        return transf_octale
 
-    if symbole == 'bksp':
-        def transf_backspace(k):
-            return (k // 10)
+    elif symbole == 'bksp':
+        def transf_backspace(x):
+            return (x // 10)
+        return transf_backspace
 
-    if symbole == '':
-        def tranf_append(x):
+    elif symbole == '':
+        def transf_append(x):
             return (str(x)+str(k))
+        return transf_append
 
-    if symbole == '+':
+    elif symbole == '+':
         def transf_add(x):
             return x+k
+        return transf_add
 
-    if symbole == '*':
+    elif symbole == '*':
         def transf_mult(x):
             return x*k
+        return transf_mult
 
-    if symbole == '->':
+    elif symbole == '/':
+        def transf_div(x):
+            return x//k
+        return transf_div
+
+    elif symbole == '->':
         def transf(x):
-            for i in x:
-                if i == k[0]:
-                    x[len(i)] = k[1]
+            x1 = x.replace(k[0],k[1])
+            return x1
+        return transf
+    else:
+        print("erreur dans la closure")
+        return None
 
 ### Boutons sans paramétre
 # oct et bksp :
@@ -111,25 +125,50 @@ def creer_bouton(symbole, k):
 #     return (x//10)
 
 ### Distributeurs (faire_bouton(token) qui identifie le type du morceaux, appelle la bonne fabrique, et renvoie le dictionnaire {"name": ..., "operation": ...} de ta note
-def faire_bouton(token1):
-    for token in token1:
-        if token.startwith("*"):
+
+catalogue = []
+
+def distributeur(liste):
+    for token in liste:
+        if token.startswith("*"):
             symbole = '*'
-            k = token #enlever le *
-        elif token.startwith("/"):
+            k = int(token[1:])
+
+        elif token.startswith("/"):
             symbole = '/'
-            k = token #enlever le /
+            k = int(token[1:])
+
         elif "->" in token:
             symbole = '->'
-            (k[0],k[1]) = split("->")
-        elif "oct" in token:
+            a,b = token.split("->")
+            k = [str(a),str(b)]
+
+        elif token == "oct":
             symbole = 'oct'
-        elif "bksp" in token:
+            k = None
+
+        elif token == "bksp":
             symbole ='bksp'
+            k = None
+
         else:
             symbole = ''
-            k = token
+            k = str(token)
 
+        operation = closure(symbole,k)
+        if operation is None:
+            print("Bouton invalide")
+            continue
+        bouton =  {
+    "name": token,
+    "operation": operation
+}
+        catalogue.append(bouton)
+
+distributeur(parsed_input)
+
+for bouton in catalogue:
+    print(bouton["name"])
 
 ## Exploration des séquances (1 pressions, 2 pressions, 3 pressions, dans chaque ordre)
 #####################################
@@ -141,7 +180,7 @@ def faire_bouton(token1):
 # donc réfléchis bien avant de l'écarter (c'est une première idée de programmation dynamique). Si la partie 2 ne demande
 # que « combien de pressions au minimum », la garder devient très naturel.
 ####################################
-def exploration(parsed_input1):
+#def exploration(parsed_input1):
 
 
 ## Ensemble des résultats (eliminer les doublons, conserver les valeurs distincctes)
@@ -150,7 +189,7 @@ def exploration(parsed_input1):
 ####################################
 
 ## Résultat (somme des valeurs + print)
-print(sum(exploration(parsed_input)))
+#print(sum(exploration(parsed_input)))
 
 
 ## check les parcours de séquences, éventuellement la programmation dynamique si l'exploration devient trop importante.
