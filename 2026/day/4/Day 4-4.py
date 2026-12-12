@@ -1,4 +1,5 @@
 #import
+from logging.handlers import NTEventLogHandler
 from pathlib import Path
 fichier = Path(__file__).parent /'input.txt'
 with open(fichier, 'r') as MonFichier:
@@ -12,13 +13,23 @@ def paterne(terme):
     paterne1 = []
     # n2 est notre valeur repére qui représente la taille de notre paterne, mais surtout le caractére qu'on va ajouter a notre paterne
     n2 = 0
+    save = 0
     # tant que cette valeur est differente de la taille du code-barre, on continue de tester
     while n2 != len(terme):
         # on ajoute a notre potentiel paterne le premier caractere du code-barre
         ############################################
-        # Notre probléme est probablement ici : il faudrait faire rotater les caractéres pour remplacer les '?'
+        # tentative 1 : créer une boucle dans le while qui va vérifier et modifier la liste paterne1 pour eviter le '?'
+        # compliqué / non concluent
         ############################################
-        paterne1.append(terme[n2])
+        # slicing pour sauver notre liste
+        if save == 0:
+            paterne1.append(terme[n2])
+            paterne2 = paterne1[:n2]
+        else:
+            paterne1 = paterne2[:n2]
+            paterne1.append(terme[n2])
+            save = 0
+
         # On ouvre une boucle for, qui va énumérer puis tester les caracteres de notre code-barre ainsi que leurs position
         for position_lettre, lettre in enumerate(terme):
             # on créer une valeur qu'on compareras aprés sur chaque terme du code-barre, en faisant un modulo de la taille du paterne
@@ -27,14 +38,17 @@ def paterne(terme):
             lettre_paterne = paterne1[position_motif]
             # On créer une condition qui test si notre paterne correspond aux morceau du code-barre en liens avec les deux valeur ci dessus
             if lettre =='?' or lettre_paterne == '?' or lettre == paterne1[position_motif]:
+                # Si notre paterne à des "?" il faudra essayer de les remplacer :
+                if lettre_paterne == '?' and lettre != '?':
+                    paterne1[position_motif] = lettre
+                    save = 1
+                    continue
                 # Si la valeur est bonne on continue en passant a la suivante
                 continue
             # Sinon si la valeur n'est pas bonne, on sort du for (break) on ajoute le caractére suivant à notre paterne
-            ############################################
-            # Ici aussi une action contre les '?' dans notre paterne peut être envisageable
-            ############################################
             else:
                 n2 += 1
+                save = 0
                 break
         # Le else ci dessous est la sortie de notre for, il signifie "si tout à était tester" et avec au dessus "sans probléme"
         else:
