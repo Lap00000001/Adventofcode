@@ -1,5 +1,4 @@
 #import
-from logging.handlers import NTEventLogHandler
 from pathlib import Path
 fichier = Path(__file__).parent /'input.txt'
 with open(fichier, 'r') as MonFichier:

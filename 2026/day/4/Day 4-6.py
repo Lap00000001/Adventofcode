@@ -1,9 +1,9 @@
-from logging.handlers import NTEventLogHandler
 from pathlib import Path
 fichier = Path(__file__).parent /'input.txt'
 with open(fichier, 'r') as MonFichier:
     contenu = MonFichier.read()
-liste = contenu.splitlines()
+# check this for learn a nice thing : "print(*liste, sep='')"
+liste = ["".join(str(v).replace("\n", "") for v in contenu)]
 
 def paterne(terme):
     for p in range(1,len(terme)+1):
