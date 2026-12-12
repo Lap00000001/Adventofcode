@@ -14,7 +14,8 @@ def parseur(contenu1):
 parsed_input = parseur(contenu)
 
 ## Etat initial
-ecran = 0
+ecran = []
+ecran.append(0)
 
 ## Moteur d'opérations (chaque bouton est une transformation de l'état)
 # Closure - Fabriques
@@ -32,7 +33,7 @@ def closure(symbole, k):
 
     elif symbole == '':
         def transf_append(x):
-            return (str(x)+str(k))
+            return int(str(x)+str(k))
         return transf_append
 
     elif symbole == '+':
@@ -47,13 +48,15 @@ def closure(symbole, k):
 
     elif symbole == '/':
         def transf_div(x):
-            return x//k
+            x1 = int(x)
+            return x1//k
         return transf_div
 
     elif symbole == '->':
         def transf(x):
-            x1 = x.replace(k[0],k[1])
-            return x1
+            x2 = str(x)
+            x1 = x2.replace(k[0],k[1])
+            return int(x1)
         return transf
     else:
         return None
@@ -101,8 +104,9 @@ def distributeur(liste):
 distributeur(parsed_input)
 
 # Check si ça marche :
-#for bouton in catalogue:
-#    print(bouton["name"])
+# for bouton in catalogue:
+#     print(bouton["name"])
+#     print(bouton["operation"](10))
 
 ## Exploration des séquances (1 pressions, 2 pressions, 3 pressions, dans chaque ordre)
 #####################################
@@ -114,11 +118,21 @@ distributeur(parsed_input)
 # donc réfléchis bien avant de l'écarter (c'est une première idée de programmation dynamique). Si la partie 2 ne demande
 # que « combien de pressions au minimum », la garder devient très naturel.
 ####################################
-#def exploration(parsed_input1):
-
-
+def exploration(parsed_input1):
+    niveau_max = int(input("Nombre maximum de pressions : "))
+    niveau_precedent = ecran[:]
+    niveau_actuel = []
+    mon_set = set()
+    for valeur in range(niveau_max):
+        for terme in niveau_precedent:
+            for bouton in catalogue:
+                niveau_actuel.append(bouton["operation"](terme))
+        mon_set.update(niveau_actuel)
+        niveau_precedent = niveau_actuel[:]
+        niveau_actuel = []
+    return mon_set
 ## Résultat (somme des valeurs + print)
-#print(sum(exploration(parsed_input)))
+print(sum(exploration(parsed_input)))
 # sum(mon_set) retourne la somme de tous les éléments.
 
 
