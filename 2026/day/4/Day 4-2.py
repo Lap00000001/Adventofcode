@@ -35,7 +35,7 @@ def paterne(terme,n1):
     liste1=list(terme1)
     paterne1 = []
     if n1>=len(paterne1):
-        #Ici on va mettre un script qui fait varié le nombre te terme tester pour paterne 1 en rajoutant les lettres à paterne et en testant les modulo
+        # Ici on va mettre un script qui fait varié le nombre te terme tester pour paterne 1 en rajoutant les lettres à paterne et en testant les modulo
         # for i in liste1:
         #     if i =='?':
         #         continue
